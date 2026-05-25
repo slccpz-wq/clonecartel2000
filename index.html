@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLONECARTEL2000</title>
+    <link rel="icon" type="image/png" href="2ndlogo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="2ndlogo.png" alt="Brand Logo" class="logo-img"></a>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#">Home</a></li>
+            <li><a href="#inventory">Shop</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Cart</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>CLONECARTEL2000</h1>
+            <p>Explore our latest collection.</p>
+            <a href="#inventory" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="inventory" id="inventory">
+    <h2 class="section-title">CARTEL COLLECTIONS</h2>
+    <div class="inventory-grid">
+        
+        <div class="card">
+            <div class="image-container">
+                <img src="black1.jpeg" class="img-front" alt="Product">
+                <img src="black2.jpeg" class="img-back" alt="Product Back">
+            </div>
+            <h3>Nike Elite Bag V3 BLACK</h3>
+            <p>₱999.00</p>
+        </div>
+
+        <div class="card">
+            <div class="image-container">
+                <img src="pink1.jpeg" class="img-front" alt="Product">
+                <img src="pink2.jpeg" class="img-back" alt="Product Back">
+            </div>
+            <h3>Nike Elite Bag V3 PINK</h3>
+            <p>₱1,200.00</p>
+        </div>
+
+         <div class="card">
+            <div class="image-container">
+                <img src="g1.jpeg" class="img-front" alt="Product">
+                <img src="g2.jpeg" class="img-back" alt="Product Back">
+            </div>
+            <h3>Nike Elite Bag V1 Camo</h3>
+            <p>₱999.00</p>
+        </div>
+         <div class="card">
+            <div class="image-container">
+                <img src="ut1.jpeg" class="img-front" alt="Product">
+                <img src="ut2.jpeg" class="img-back" alt="Product Back">
+            </div>
+            <h3>Nike Utility Bag</h3>
+            <p>₱1,200.00</p>
+        </div>
+
+        </div>
+</section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="https://www.instagram.com/clonecartel2000" target="_blank" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <p class="brand-name">CLONECARTEL2000</p>
+            </div>
+            
+            <p class="copyright">&copy; 2026 CLONECARTEL2000. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
