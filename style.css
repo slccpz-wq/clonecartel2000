@@ -1,0 +1,241 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%; background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: relative; z-index: 20; }
+.logo-img { height: 50px; width: auto; }
+.menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 22px; cursor: pointer; }
+.menu-toggle .bar { width: 100%; height: 3px; background: #333; transition: all 0.3s ease; border-radius: 2px; }
+.nav-links { display: flex; list-style: none; gap: 2.5rem; }
+.nav-links a { text-decoration: none; color: #555; font-weight: 500; }
+.nav-links.active { display: flex; }
+
+/* HERO SECTION - Eto ang nagpapagana sa background */
+.hero {
+    height: 80vh;
+    width: 100%;
+    /* Siguraduhin na tama ang path ng image dito */
+    background-image: url('hero.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 8vw, 4rem); /* Responsive font size */
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+/* Ang Fix para sa Button */
+.btn {
+    display: inline-block;
+    padding: 15px 40px; /* Mas malaking padding para hindi maipit ang text */
+    background-color: #ff0000;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+    white-space: nowrap; /* Sisiguraduhin na hindi mag-ra-wrap ang text */
+}
+
+.btn:hover {
+    background-color: #cc0000; /* Darker red on hover */
+}
+
+/* Inventory */
+.inventory { padding: 4rem 5%; background-color: #f9f9f9; }
+.inventory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.image-container { position: relative; height: 200px; overflow: hidden; margin-bottom: 1rem; }
+/* Palitan ang dating style para sa mga images sa loob ng card */
+.image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ang 'contain' ay sisiguraduhin na buo ang image at hindi ma-crop */
+    object-fit: contain; 
+    transition: opacity 0.4s ease-in-out;
+    padding: 10px; /* Optional: para may kaunting space sa gilid */
+    background-color: #ffffff; /* Siguraduhing white ang background ng container */
+}
+.img-back { opacity: 0; }
+.card:hover .img-front { opacity: 0; }
+.card:hover .img-back { opacity: 1; }
+.card { background: #fff; padding: 1rem; border-radius: 10px; text-align: center; }
+
+/* I-center ang title */
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    color: #ff0000;
+}
+
+/* Gawing apat (4) ang items sa isang row */
+.inventory-grid {
+    display: grid;
+    /* 4 columns: min 200px ang laki, 1fr ang distansya */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 1.5rem;
+    padding: 0 5%;
+}
+
+/* Responsive adjustment: 
+   Kung phone (mobile), gawin lang dalawa (2) sa isang line 
+   para hindi masyadong maliit ang text.
+*/
+@media (max-width: 1024px) {
+    .inventory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 4%;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        background-color: #ffffff;
+        padding: 1rem 0;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    .inventory {
+        padding: 3rem 4%;
+    }
+
+    .inventory-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.9rem 4%;
+    }
+
+    .hero {
+        height: 55vh;
+    }
+
+    .btn {
+        padding: 12px 28px;
+    }
+}
+
+/* Footer Styling */
+.footer {
+    padding: 2rem 5%;
+    background-color: #111; /* Dark background para malinis */
+    color: #fff;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+/* I-style ang icon */
+.social-link i {
+    font-size: 2rem;       /* Lakihan ang icon */
+    color: #ff0000;        /* Kulay red */
+    transition: transform 0.3s ease;
+}
+
+.social-link i:hover {
+    transform: scale(1.2); /* Mag-zo-zoom nang kaunti pag tinapatan */
+    color: #fff;           /* Magiging puti pag hinover */
+}
+
+.footer p {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* I-align ang icon at text nang magkatabi */
+.footer-brand {
+    display: flex;
+    flex-direction: row;      /* Ito ang nagtatabi sa kanila */
+    align-items: center;      /* Pantay sa gitna (vertical) */
+    justify-content: center;  /* Pantay sa gitna (horizontal) */
+    gap: 15px;                /* Distansya sa pagitan ng icon at text */
+    margin-bottom: 10px;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0; /* Tinanggal ang margin para hindi magulo ang alignment */
+}
+
+/* Siguraduhing maayos ang footer container */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: #888;
+}
